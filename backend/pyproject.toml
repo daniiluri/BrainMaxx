@@ -2,4 +2,22 @@
 name = "brainmaxx"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "uvicorn>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]          # so `from main import app` works; tests/ isn't on sys.path by default
+asyncio_mode = "auto"       # async def tests run without a @pytest.mark.asyncio on each one
+asyncio_default_fixture_loop_scope = "function"
