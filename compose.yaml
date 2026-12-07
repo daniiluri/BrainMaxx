@@ -1,0 +1,14 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: brainmaxx
+      POSTGRES_PASSWORD: brainmaxx
+      POSTGRES_DB: brainmaxx
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

@@ -8,5 +8,4 @@ class Settings(BaseSettings):
     database_url: PostgresDsn
 
 
-settings = Settings()
-
+settings = Settings()  # pyright: ignore[reportCallIssue]
