@@ -14,6 +14,9 @@ jobs:
     defaults:
       run:
         working-directory: backend # pyproject.toml and uv.lock live here
+    env:
+      # Settings() needs it at import time; no .env in CI. Dummy is fine: the engine connects lazily.
+      DATABASE_URL: postgresql+asyncpg://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
