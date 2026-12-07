@@ -16,8 +16,7 @@ jobs:
         working-directory: backend # pyproject.toml and uv.lock live here
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
-
+      - uses: astral-sh/setup-uv@v10.4.2
       # --locked fails if uv.lock is stale instead of silently re-resolving to different versions
       - run: uv sync --locked
       - run: uv run ruff check .
