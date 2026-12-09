@@ -15,6 +15,7 @@ services:
     environment:
       # Host is `db` (the service name), not localhost: each container has its own localhost.
       DATABASE_URL: postgresql+asyncpg://brainmaxx:brainmaxx@db:5432/brainmaxx
+      LOG_LEVEL: INFO
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
