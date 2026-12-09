@@ -1,0 +1,9 @@
+# Host venv is built for your machine; the image builds its own.
+.venv
+# Secrets never go into an image — config comes from compose's environment.
+.env
+__pycache__
+.pytest_cache
+.ruff_cache
+tests
+test_main.http
