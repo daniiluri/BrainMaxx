@@ -15,6 +15,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(lifespan=lifespan)
 
 
-@app.get("/api/health")
+@app.get("/health")
 def health():
     return {"status": status.HTTP_200_OK}
