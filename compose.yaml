@@ -10,5 +10,15 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
 
+  api:
+    build: ./backend
+    environment:
+      # Host is `db` (the service name), not localhost: each container has its own localhost.
+      DATABASE_URL: postgresql+asyncpg://brainmaxx:brainmaxx@db:5432/brainmaxx
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - db
+
 volumes:
   pgdata:
